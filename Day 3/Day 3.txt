@@ -1,0 +1,5 @@
+1. find pair with given sum
+
+you are given an array of integer nums and target integer target. your task is to find two different indices i and j such that nums[i]+nums[j] equals target. return the  indices as an aaray[i,j] . you can assume exactly one valid solution exits and you cannot use the same element twice , for ex. if nums=[2,7,11,15] and target =9 , return[0,1] because 2+7=9.
+
+

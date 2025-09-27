@@ -1,0 +1,204 @@
+//test 1
+
+// Write a cpp program that reads an integer N (1<=N<=5)and prints a right-angled triangle of stars 
+//e.g. for N=3
+/*
+ *
+ **
+ ***
+*/
+#include <iostream>
+
+using namespace std;
+
+int main() {
+    int N;
+    cout << "Enter an integer N (1<=N<=5): ";
+    cin >> N;
+
+    if (N < 1 || N > 5) {
+        cout << "N must be between 1 and 5." << endl;
+        return 1;
+    }
+
+    for (int i = 1; i <= N; ++i) {
+        for (int j = 1; j <= i; ++j) {
+            cout << "*";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+// test 2
+
+//Write a cpp program that reads a single lowercase letter and prints "Vowel" if it's a,e,i,o or u otherwise, "Consonant". This introduces swithch for multiple choices
+#include <iostream>
+using namespace std;
+int main() {
+    char ch;
+    cout << "Enter a single lowercase letter: ";
+    cin >> ch;
+
+    switch (ch) {
+        case 'a':
+        case 'e':
+        case 'i':
+        case 'o':
+        case 'u':
+            cout << "Vowel" << endl;
+            break;
+        default:
+            cout << "Consonant" << endl;
+            break;
+    }
+
+    return 0;
+}
+
+
+//test 3
+// Write a cpp program that reads an integer N (1<=N<=10) and prints first N fibonacci numbers 
+//e.g. for N=5 -> 0 1 1 2 3
+// later intgers in output should be sumed up and displayed
+#include <iostream>
+using namespace std;    
+int main() {
+    int N;
+    cout << "Enter an integer N (1<=N<=10): ";
+    cin >> N;
+
+    if (N < 1 || N > 10) {
+        cout << "N must be between 1 and 10." << endl;
+        return 1;
+    }
+
+    int a = 0, b = 1, next;
+    int sum = 0;
+
+    cout << "Fibonacci numbers: ";
+    for (int i = 1; i <= N; ++i) {
+        cout << a << " ";
+        sum += a;
+        next = a + b;
+        a = b;
+        b = next;
+    }
+    cout << endl;
+    cout << "Sum: " << sum << endl;
+
+    return 0;
+}
+
+// test 4
+
+// Write a cpp program with function int power(int base, int exp) that computes base^exp (exp>= small values). 
+//Read base and exp in main and print the result.
+
+#include <iostream>
+using namespace std;
+
+int power(int base, int exp) {
+    int result = 1;
+    for(int i = 0; i < exp; i++) {
+        result *= base;
+    }
+    return result;
+}
+
+int main() {
+    int base, exp;
+    cout << "Enter base and exp:"; 
+    cin >> base >> exp;
+    cout << power(base, exp);
+    return 0;
+}
+
+// test 5
+// Write a cpp program that shows menu: 1- Add two numbers, 2- Exit. 
+//Use do-while loop to repeat until user chooses to exit and for option 1 ask for two numbers and print their sum
+#include <iostream>
+using namespace std;
+int main() {
+    int choice;
+    do {
+        cout << "Menu:\n1- Add two numbers\n2- Exit\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                int num1, num2;
+                cout << "Enter two numbers: ";
+                cin >> num1 >> num2;
+                cout << "Sum: " << num1 + num2 << endl;
+                break;
+            }
+            case 2:
+                cout << "Exiting the program." << endl;
+                break;
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+        }
+    } while (choice != 2);
+    return 0;
+}
+
+
+// test 6
+// Write a cpp program that reads an integer (up to 5 digits) and prints "Palindrome" if it's a palindrome otherwise, "Not a palindrome". 
+//Use math operations to reverse the number
+#include <iostream>
+using namespace std;
+int main() {
+    int num, originalNum, reversedNum = 0, digit;
+    cout << "Enter an integer (up to 5 digits): ";
+    cin >> num;
+
+    if (num < 0 || num > 99999) {
+        cout << "Number must be between 0 and 99999." << endl;
+        return 1;
+    }
+
+    originalNum = num;
+
+    while (num != 0) {
+        digit = num % 10;
+        reversedNum = reversedNum * 10 + digit;
+        num /= 10;
+    }
+
+    if (originalNum == reversedNum) {
+        cout << "Palindrome" << endl;
+    } else {
+        cout << "Not a palindrome" << endl;
+    }
+
+    return 0;
+}
+
+// test 7
+// Write a cpp program that reads an integer N (3 <= N <= 5), then reads N-1 distinct integers from 1 to N  (one missing), and prints the missing number. 
+//Assume inputs are space-separated after N. This uses an array to track presence of numbers.
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    cout << "Enter an integer N (3 <= N <= 5): ";
+    cin >> N;
+    int sum = 0;
+    for (int i = 0; i < N - 1; i++) {
+        int x;
+        cout << "Enter number " << i + 1 << ": ";
+        cin >> x;
+        sum += x;
+    }
+    int total = N * (N + 1) / 2;
+    cout << "missing number is ";
+    cout << total - sum;
+    return 0;
+}
+
+
+// test 8
